@@ -1,0 +1,4 @@
+include berlin/lod/skostheme/templates/*.html.jinja
+include berlin/lod/skostheme/assets/*.css
+include berlin/lod/skostheme/assets/*.js
+include berlin/lod/skostheme/config/*.yml

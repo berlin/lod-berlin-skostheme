@@ -1,0 +1,21 @@
+{% extends 'berlin.lod.basetheme/base.html.jinja' %}
+
+{% set type_icon = type_icon | default('diagram-3') %} 
+
+{% block info_table_content %}
+  {{ super() }}
+  {% set top_concepts = node | rdf_property(SKOS.hasTopConcept) | sort %}
+  {% for concept in top_concepts %}
+    <tr>
+      <td>
+        Top Concept
+      </td>
+      <td>
+          <a href="{{ concept | relative_uri }}">
+            {% set concept_local_name = helper.prefix_label(pqf) %}
+            {{ concept | title_any(['de', 'en'], concept_local_name) }}
+          </a>
+      </td>
+    </tr>
+  {% endfor %}
+{% endblock info_table_content %}
