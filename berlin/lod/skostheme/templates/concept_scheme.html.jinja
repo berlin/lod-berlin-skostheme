@@ -1,4 +1,5 @@
 {% extends 'berlin.lod.basetheme/base.html.jinja' %}
+{% import 'berlin.lod.vocabtheme/voc_helper.html.jinja' as voc_helper with context %}
 
 {% set type_icon = type_icon | default('diagram-3') %} 
 {% set vocab = node | rdf_property_any(RDFS.isDefinedBy) %}
@@ -46,3 +47,25 @@
     </tr>
   {% endfor %}
 {% endblock info_table_content %}
+
+{% block content %}
+  {{ super() }}
+
+  <div class="row">
+    {% block concept_list %}
+      {% set concept_query = '''
+        SELECT ?concept
+        WHERE {
+          ?concept skos:inScheme ?resourceUri .
+        } ORDER BY ?concept
+      '''%}
+
+      {% set results = node | sparql_query(concept_query) %}
+      {% if results %}
+          <div class="col-lg-8 col-md-10 col-sm-12">
+            {{ voc_helper.term_list(results, title="Konzepte", description="Welche Konzepte gehören zu diesem Concept Scheme?", term_var='concept', title_languages=['de'])}}
+          </div>
+      {% endif %}
+    {% endblock concept_list %}
+  </div>
+{% endblock content %}
